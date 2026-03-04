@@ -1,0 +1,138 @@
+{
+  "name": "IA Restaurante - Reservas e Informações",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "restaurante",
+        "options": {}
+      },
+      "id": "Webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json['body']['message']}}",
+              "operation": "contains",
+              "value2": "reserva"
+            }
+          ]
+        }
+      },
+      "id": "IF Reserva",
+      "name": "Verificar Reserva",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        450,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json['body']['message']}}",
+              "operation": "contains",
+              "value2": "cardápio"
+            }
+          ]
+        }
+      },
+      "id": "IF Cardapio",
+      "name": "Verificar Cardápio",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        450,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json['body']['message']}}",
+              "operation": "contains",
+              "value2": "pagamento"
+            }
+          ]
+        }
+      },
+      "id": "IF Pagamento",
+      "name": "Verificar Pagamento",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        450,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "responseMode": "lastNode",
+        "responseData": "={{ { 'reply': 'Para reservar uma mesa, informe:\\n• Nome\\n• Dia\\n• Horário\\n• Quantidade de pessoas' } }}"
+      },
+      "id": "Resposta Reserva",
+      "name": "Resposta Reserva",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        750,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "responseMode": "lastNode",
+        "responseData": "={{ { 'reply': '🍽️ Nosso Cardápio:\\n\\nPratos Principais:\\n- Lasanha - R$32\\n- Frango Grelhado - R$28\\n\\nSobremesas:\\n- Pudim - R$12' } }}"
+      },
+      "id": "Resposta Cardapio",
+      "name": "Resposta Cardápio",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        750,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "responseMode": "lastNode",
+        "responseData": "={{ { 'reply': '💳 Aceitamos:\\n• Pix\\n• Cartão de crédito\\n• Cartão de débito\\n• Dinheiro' } }}"
+      },
+      "id": "Resposta Pagamento",
+      "name": "Resposta Pagamento",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        750,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "responseMode": "lastNode",
+        "responseData": "={{ { 'reply': 'No momento posso te ajudar apenas com:\\n• Reservas de mesa\\n• Cardápio\\n• Formas de pagamento 😊' } }}"
+      },
+      "id": "Resposta Limitada",
+      "name": "Resposta Limitada",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        750,
+        800
+      ]
+    }
+  ]
+}
